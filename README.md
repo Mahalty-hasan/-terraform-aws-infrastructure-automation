@@ -143,6 +143,7 @@ The workflow automates:
 5. Terraform initialization.
 6. Terraform validation.
 7. Terraform execution planning.
+8. GitHub Actions workflow success.
 
 The workflow uses GitHub repository secrets for AWS credentials and SSH CIDR configuration.
 
