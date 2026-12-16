@@ -9,7 +9,6 @@ resource "aws_instance" "web" {
   subnet_id              = var.subnet_id
   vpc_security_group_ids = [var.security_group_id]
   iam_instance_profile   = var.instance_profile_name
-  user_data_replace_on_change = false
 
   associate_public_ip_address = true
 
