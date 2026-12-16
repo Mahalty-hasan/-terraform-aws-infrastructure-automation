@@ -1,4 +1,5 @@
 
+
 # Get the current AWS account ID
 data "aws_caller_identity" "current" {}
 
@@ -37,14 +38,24 @@ resource "aws_instance" "web" {
   # Do not replace EC2 when User Data changes
   user_data_replace_on_change = false
 
+  # Ignore User Data changes on existing instances
+  lifecycle {
+    ignore_changes = [user_data]
+  }
+
+  # Configure encrypted root volume
   root_block_device {
     volume_size = 8
     volume_type = "gp3"
     encrypted   = true
   }
 
+  # EC2 instance tags
   tags = {
     Name    = "${var.project_name}-web-server"
     Project = var.project_name
+  }
+}
+
   }
 }
