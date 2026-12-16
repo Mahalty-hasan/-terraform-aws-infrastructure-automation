@@ -75,7 +75,7 @@ jobs:
 
     needs: terraform-plan
 
-    if: github.event_name == 'workflow_dispatch' && inputs.confirm_apply == 'yes' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_apply == 'true' && github.ref == 'refs/heads/main'
 
     environment:
       name: production
