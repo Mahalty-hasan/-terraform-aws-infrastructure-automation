@@ -12,26 +12,30 @@ resource "aws_instance" "web" {
 
   associate_public_ip_address = true
 
+  # Install and configure Nginx
   user_data = <<-EOF
-              #!/bin/bash
-              dnf update -y
-              dnf install -y nginx
-              systemctl enable nginx
-              systemctl start nginx
+    #!/bin/bash
+    dnf update -y
+    dnf install -y nginx
+    systemctl enable nginx
+    systemctl start nginx
 
-              cat > /usr/share/nginx/html/index.html <<'HTML'
-              <!DOCTYPE html>
-              <html>
-              <head>
-                <title>GUVI DevOps Project</title>
-              </head>
-              <body>
-                <h1>Welcome to GUVI Project 03!</h1>
-                <p>Infrastructure deployed using Terraform.</p>
-              </body>
-              </html>
-              HTML
-              EOF
+    cat > /usr/share/nginx/html/index.html <<'HTML'
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>GUVI DevOps Project</title>
+    </head>
+    <body>
+      <h1>Welcome to GUVI Project 03!</h1>
+      <p>Infrastructure deployed using Terraform.</p>
+    </body>
+    </html>
+    HTML
+  EOF
+
+  # Do not replace EC2 when User Data changes
+  user_data_replace_on_change = false
 
   root_block_device {
     volume_size = 8
