@@ -10,7 +10,7 @@ module "networking" {
 
 # Use a fixed Amazon Linux 2023 AMI
 locals {
-  amazon_linux_ami_id = "ami-06848aeb7a02ed5b3"
+  amazon_linux_ami_id = "ami-09f73a8d63469b6a8"
 }
 
 # Security Module
