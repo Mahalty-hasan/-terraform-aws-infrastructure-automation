@@ -9,6 +9,15 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      confirm_apply:
+        description: 'Do you want to apply Terraform changes to AWS?'
+        required: true
+        type: choice
+        options:
+          - no
+          - yes
+        default: no
 
 permissions:
   contents: read
@@ -66,7 +75,7 @@ jobs:
 
     needs: terraform-plan
 
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm_apply == 'yes' && github.ref == 'refs/heads/main'
 
     environment:
       name: production
